@@ -78,7 +78,7 @@
     box-sizing: border-box;
     width: min(572px, calc(100% - 32px));
     margin: 0 auto;
-    padding: 31px 20px 19px;
+    padding: 15px 18px 11px;
     border: 1px solid #bb9480;
     border-radius: 8px;
     background: #fbf2e7;
@@ -97,13 +97,13 @@
     inset: 6px;
     border: 1px solid #dbc1ac;
     border-radius: 5px;
-    background: var(--corner-sprig) 11px 10px / 31px 27px no-repeat;
+    background: var(--corner-sprig) 7px 6px / 23px 20px no-repeat;
   }
   .footer-contact::after {
-    right: 17px;
-    bottom: 16px;
-    width: 31px;
-    height: 27px;
+    right: 11px;
+    bottom: 10px;
+    width: 20px;
+    height: 18px;
     background: var(--corner-sprig) center / contain no-repeat;
     transform: rotate(180deg);
   }
@@ -111,17 +111,20 @@
     width: auto;
     max-width: none;
     justify-content: center;
-    gap: 12px;
+    gap: 9px;
     color: #843a2a;
   }
   .footer-contact__brand .crossmark {
-    width: 38px;
+    width: 29px;
     background: currentColor;
   }
   .footer-contact__brand .crossmark i { background: #fbf2e7; }
-  .footer-contact__brand b { font-size: 2.44rem; }
+  .footer-contact__brand b {
+    font-size: 2rem;
+    line-height: 1;
+  }
   .footer-contact__name {
-    margin: 13px 0 0;
+    margin: 6px 0 0;
     font: clamp(0.875rem, 4.1vw, 1rem)/1.13 var(--serif);
   }
   .footer-contact__name span {
@@ -131,27 +134,30 @@
   .footer-contact__name::after {
     content: "";
     display: block;
-    width: 112px;
-    margin: 17px auto 13px;
+    width: 92px;
+    margin: 7px auto 6px;
     border-top: 1px solid #c49a82;
   }
   .footer-contact address { font-style: normal; }
   .footer-contact__hours {
-    margin: 4px 0 10px;
+    margin: 2px 0 4px;
     color: #665148;
   }
   .footer-contact__phones {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    column-gap: 10px;
   }
   .footer-contact__phones a {
     display: grid;
+    flex: 1 1 auto;
     place-items: center;
     min-height: 44px;
-    padding-inline: 10px;
+    padding-inline: 4px;
     border-radius: 2px;
     color: #843a2a;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 700;
   }
   .footer-contact__phones a:hover { text-decoration: underline; }
