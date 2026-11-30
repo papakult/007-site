@@ -23,7 +23,10 @@ const navSection = page==='equipment'?'about':data.doctors.some(d=>d.slug===page
   (data.articles||[]).some(a=>a.slug===page)?'articles':
   /^procedure-/.test(page)?'prices':page;
 const homePage = page === 'index';
-const brand='<span aria-hidden="true" class="crossmark"><i></i></span><b>ВВЦ</b><small>Волгоградский ветеринарный центр хирургии и травматологии</small>';
+const brandMark='<span aria-hidden="true" class="crossmark"><i></i></span><b>ВВЦ</b>';
+const clinicName='Волгоградский ветеринарный центр';
+const clinicSpecialty='хирургии и травматологии';
+const brand=brandMark+'<small>'+clinicName+' '+clinicSpecialty+'</small>';
 document.body.insertAdjacentHTML('afterbegin','<a class="skip-content" href="#main-content">К содержанию</a><header><div class="bar wrap"><a class="brand" aria-label="ВВЦ — главная" href="'+href('index')+'">'+brand+'</a><nav aria-label="Основное меню" id="nav">'+nav.map(([p,t])=>'<a '+(navSection===p?'aria-current="page"':'')+' href="'+href(p)+'">'+t+'</a>').join('')+'</nav><a class="head-services" '+(svcIsActive()?'aria-current="'+(page==='services'?'page':'location')+'"':'')+' href="'+href('services')+'">Все услуги</a><button type="button" class="menu" aria-controls="nav" aria-expanded="false"><span class="visually-hidden">Меню</span><span aria-hidden="true">☰</span></button></div></header>');
 const menu=document.querySelector('.menu'), bar=document.querySelector('.bar');
 menu.onclick=()=>{
@@ -379,11 +382,27 @@ else if(person)root.innerHTML=bio(person);
 
 else root.innerHTML=head('Страница не найдена')+link('index','Вернуться на главную','btn');
 
+const footer = document.querySelector('footer.site-footer');
+const footerAddress = 'Волгоград, ул. Донецкая, 16А';
+const footerHours = 'Ежедневно с 10:00 до 19:00';
+
 if (!homePage && page !== 'contacts') {
- const address = page === 'about' ? '' : 'Волгоград, ул. Донецкая, 16А<br>';
+ const address = page === 'about' ? '' : footerAddress+'<br>';
  const numbers = root.querySelector('a[href^="tel:"]') ? '' : '<div class="inline">'+phoneLinks()+'</div>';
- const details = '<div class="wrap"><div>'+address+'<small>Ежедневно с 10:00 до 19:00</small></div>'+numbers+'</div>';
- const footer = document.querySelector('footer.site-footer');
+ const details = '<div class="wrap"><div>'+address+'<small>'+footerHours+'</small></div>'+numbers+'</div>';
  if (footer) footer.insertAdjacentHTML('afterbegin', details);
  else document.body.insertAdjacentHTML('beforeend','<footer>'+details+'</footer>');
+}
+
+const legalLinks = footer?.querySelector('.site-legal-links');
+if (legalLinks) {
+ legalLinks.insertAdjacentHTML('afterend', `
+  <section class="footer-contact" aria-label="Контакты клиники">
+   <div class="brand footer-contact__brand" aria-hidden="true">${brandMark}</div>
+   <p class="footer-contact__name">${clinicName}<span>${clinicSpecialty}</span></p>
+   <address>${footerAddress}</address>
+   <p class="footer-contact__hours">${footerHours}</p>
+   <div class="footer-contact__phones">${phoneLinks()}</div>
+  </section>`);
+ footer.classList.add('site-footer--contact-card');
 }
