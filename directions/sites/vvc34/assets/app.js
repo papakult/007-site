@@ -308,7 +308,7 @@ const articles=data.articles||[];
 const currentArticle=articles.find(a=>a.slug===page);
 function articleListing(){
  title('Наши статьи');
- return `<section class="wrap paper-index"><div class="paper-mast"><h1>Наши статьи</h1><p>Обзоры ветеринарных исследований для владельцев собак и кошек</p></div>
+ return `<section class="wrap paper-index"><div class="paper-mast"><h1>Наши статьи</h1><p>Материалы клиники и обзоры исследований для владельцев собак и кошек</p></div>
  <div class="paper-stories">${articles.map((a,i)=>`<a class="paper-story" href="${esc(href(a.slug))}">${img(a.image,'','',i===0)}<div><h2>${esc(a.title)}</h2><p>${esc(a.dek)}</p><span class="paper-read">Читать статью</span></div></a>`).join('')}</div></section>`;
 }
 function articlePage(a){
@@ -317,9 +317,10 @@ function articlePage(a){
  const metadata=document.createElement('script');metadata.type='application/ld+json';
  metadata.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.dek,inLanguage:'ru',citation:a.sources.map(s=>s.url)});
  document.head.append(metadata);
+ const other=articles[(articles.indexOf(a)+1)%articles.length];
+ if(a.clinicArticle) return clinicArticlePage(a,other);
  const credit=a.credit?`<figcaption>${esc(a.credit.label)} · <a href="${esc(a.credit.url)}">${esc(a.credit.author)}</a> · <a href="${esc(a.credit.licenseUrl)}">${esc(a.credit.license)}</a></figcaption>`:'';
  const marked=t=>esc(t).replace(/\[(\d+)\]/g,(mark,n)=>a.sources[n-1]?`<a class="cite" aria-label="Источник ${n}" href="${esc(a.sources[n-1].url)}">${mark}</a>`:mark);
- const other=articles[(articles.indexOf(a)+1)%articles.length];
  const direction=svc(a.service);
  return `<article class="wrap edition"><div class="edition-strip">${link('articles','Все статьи')}<span>Демонстрационный материал</span></div>
  <div class="edition-spread"><div class="edition-cover"><h1>${esc(a.title)}</h1><p>${esc(a.dek)}</p><figure>${img(a.image,a.alt,'',true)}${credit}</figure></div>
@@ -328,6 +329,17 @@ function articlePage(a){
  <section class="print-leaf"><h2 tabindex="-1">Источники</h2><ol>${a.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('')}</ol>
  <div class="end-links">${direction?link(direction[0],direction[1]):''}${other!==a?link(other.slug,'Следующая статья — '+other.title):''}</div></section></div>
  <nav class="folio" aria-label="Перелистывание статьи"><button type="button" data-step="-1">Назад</button><span role="status"></span><button type="button" data-step="1">Далее</button></nav></div></div></article>`;
+}
+function clinicArticlePage(article,next){
+ const sections=article.sections.map(section=>`<section class="print-leaf"><h2>${esc(section.heading)}</h2>${section.paragraphs.map(text=>`<p>${esc(text)}</p>`).join('')}</section>`).join('');
+ const sources=article.sources.map(source=>`<li><a href="${esc(source.url)}">${esc(source.title)}</a></li>`).join('');
+ return `<article class="wrap edition clinic-article">
+ <div class="edition-strip">${link('articles','Все статьи')}<span>По материалам ВВЦ</span></div>
+ <div class="edition-spread"><div class="edition-cover"><h1>${esc(article.title)}</h1><p>${esc(article.dek)}</p><figure>${img(article.image,article.alt,'',true)}<figcaption>Иллюстрация</figcaption></figure></div>
+ <div class="edition-leaf clinic-article__text">${sections}
+ <div class="clinic-article__sources"><h2>Источники</h2><ul>${sources}</ul></div>
+ <div class="clinic-article__next">${link(next.slug,'Следующая статья: '+next.title)}</div>
+ </div></div></article>`;
 }
 function bindEdition(a){
  const reader=root.querySelector('.edition-leaf'),leaves=Array.from(reader.querySelectorAll('.print-leaf'));
@@ -369,7 +381,7 @@ else if(page==='index'){root.innerHTML=home();startCoverFilm()}
 else if(page==='articles')root.innerHTML=articleListing();
 else if(currentArticle){
  root.innerHTML=articlePage(currentArticle);
- bindEdition(currentArticle);
+ if(!currentArticle.clinicArticle) bindEdition(currentArticle);
 }
 else if(page==='services')root.innerHTML=head('Услуги центра','От профилактического приёма до эндоскопической операции. Выберите направление, чтобы узнать, как проходит визит и какие процедуры доступны.')+'<div class="wrap content"><div class="catalog-callout"><div><h2>Стоимость каждой услуги</h2><p>Консультации, процедуры, исследования и операции.</p></div>'+link('prices','Открыть услуги и цены','btn primary')+'</div><div class="grid service-directory">'+services.map(sCard).join('')+'</div></div>';
 else if(page==='team')root.innerHTML=teamPage();
