@@ -139,6 +139,20 @@
     border-top: 1px solid #c49a82;
   }
   .footer-contact address { font-style: normal; }
+  .footer-contact address a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding-inline: 7px;
+    border-radius: 2px;
+    color: #843a2a;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .footer-contact address a:hover { color: var(--rust-dark, #73301f); }
   .footer-contact__hours {
     margin: 2px 0 4px;
     color: #665148;
@@ -161,7 +175,7 @@
     font-weight: 700;
   }
   .footer-contact__phones a:hover { text-decoration: underline; }
-  .footer-contact__phones a:focus-visible {
+  .footer-contact :is(address, .footer-contact__phones) a:focus-visible {
     outline: 2px solid #843a2a;
     outline-offset: 1px;
   }

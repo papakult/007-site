@@ -15,6 +15,7 @@ function img(key,alt='',cls='',eager=false){
 const iconPaths={phone:'M7 3l3 5-2 2a14 14 0 006 6l2-2 5 3-2 4c-6 1-17-10-16-16z',surgery:'M3 20h16M5 16l8-8 3 3-8 8H5zM14 7l3-3 3 3-3 3',orthopedics:'M5 15a3 3 0 103 4l9-10a3 3 0 103-4 3 3 0 00-5 2L6 16',diagnostics:'M3 4h18v13H3zM6 11h3l2-4 2 7 2-4h3M9 20h6',lab:'M8 3h8M10 3v6L5 18a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8'};
 const icon=k=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+iconPaths[k]+'"/></svg>';
 const phones=[['+7 (8442) 26-99-08','78442269908'],['+7 (927) 524-97-88','79275249788']];
+const clinicMapUrl='https://yandex.ru/maps/org/1066278690/';
 const phoneLinks=(buttons=false)=>phones.map(([name,tel])=>'<a href="tel:+'+tel+'"'+(buttons?' class="btn primary">'+icon('phone'):'>')+esc(name)+'</a>').join('');
 const actions=()=>'<div class="actions">'+phoneLinks(true)+'</div>';
 const nav=[['about','О центре'],['team','Врачи'],['prices','Цены'],['articles','Наши статьи'],['reviews','Отзывы'],['contacts','Контакты']];
@@ -167,7 +168,7 @@ function contact(){
  title('Контакты');
  return `<section class="wrap visit-contact"><h1>Контакты</h1><div class="contact-pair"><section class="address-panel"><h2>Как нас найти</h2>
  <address>Волгоград<br><strong>Донецкая, 16А</strong></address><p>Напротив стадиона «Динамо»</p>
- <a class="map-action" rel="noreferrer" href="https://yandex.ru/maps/org/1066278690/">Открыть в Яндекс Картах</a>
+ <a class="map-action" rel="noreferrer" href="${clinicMapUrl}">Открыть в Яндекс Картах</a>
  <div class="visit-hours"><span>Ежедневно</span><strong>10:00–19:00</strong></div></section>
  <section class="reception-panel"><h2>Запись на приём</h2><p>Позвоните по любому из двух номеров. Администратор поможет выбрать врача и время приёма.</p>
  <div class="reception-phones">${phones.map(([label,tel])=>'<a href="tel:+'+tel+'">'+icon('phone')+esc(label)+'</a>').join('')}</div>
@@ -400,7 +401,7 @@ if (legalLinks) {
   <section class="footer-contact" aria-label="Контакты клиники">
    <div class="brand footer-contact__brand" aria-hidden="true">${brandMark}</div>
    <p class="footer-contact__name">${clinicName}<span>${clinicSpecialty}</span></p>
-   <address>${footerAddress}</address>
+   <address><a href="${clinicMapUrl}" rel="noreferrer" aria-label="${footerAddress}. Открыть в Яндекс Картах">${footerAddress}</a></address>
    <p class="footer-contact__hours">${footerHours}</p>
    <div class="footer-contact__phones">${phoneLinks()}</div>
   </section>`);
