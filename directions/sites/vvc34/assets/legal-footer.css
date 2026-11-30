@@ -160,6 +160,9 @@
     outline-offset: 1px;
   }
 }
+@media screen and (max-width: 350px) {
+  .site-footer--contact-card > .site-legal-links { row-gap: 6px; }
+}
 @media print {
   .site-footer .site-legal-links { display: none; }
 }
