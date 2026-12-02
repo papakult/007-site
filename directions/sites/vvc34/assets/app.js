@@ -1,3 +1,17 @@
+(async function () {
+let managedNotice = null;
+try {
+ const result = await fetch('https://vvc-clinic-admin.zanystarling6.chatgpt.site/public/content', {cache:'no-store',signal:AbortSignal.timeout(4500)});
+ if (result.ok) {
+  const managed = await result.json();
+  const basePrices = window.preview.data.prices;
+  if (Array.isArray(managed.prices) && managed.prices.length === basePrices.length &&
+      managed.prices.every((row,i) => row.name === basePrices[i].name && row.category === basePrices[i].category && typeof row.price === 'string')) {
+   basePrices.forEach((row,i) => {row.price = managed.prices[i].price;});
+  }
+  if (managed.notice && typeof managed.notice.title === 'string' && typeof managed.notice.body === 'string') managedNotice = managed.notice;
+ }
+} catch {}
 const {data, pictures, currentRevision, applyEdits} = window.preview;
 const {services, doctors, prices} = data;
 const q = new URLSearchParams(location.search);
@@ -455,3 +469,16 @@ if (legalLinks) {
   </section>`);
  footer.classList.add('site-footer--contact-card');
 }
+
+if (homePage && managedNotice?.published) {
+ const banner = document.createElement('aside');
+ banner.className = 'clinic-notice';
+ banner.setAttribute('aria-label','Объявление клиники');
+ const label = document.createElement('p'); label.className='notice-label'; label.textContent='Объявление клиники';
+ const heading=document.createElement('h2'); heading.textContent=managedNotice.title;
+ const body=document.createElement('p');body.className='notice-text';body.textContent=managedNotice.body;
+ banner.append(label,heading,body);
+ const header=root.querySelector('header');
+ if(header)header.after(banner);else root.prepend(banner);
+}
+})();

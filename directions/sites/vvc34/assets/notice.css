@@ -1,0 +1,18 @@
+.clinic-notice {
+  box-sizing: border-box;
+  width: min(92%, 1176px);
+  margin: 16px auto;
+  padding: 14px 24px;
+  border: 1px solid #d8c4a7;
+  border-left: 4px solid #994631;
+  border-radius: 3px;
+  background: #f9f3e8;
+  color: #382c24;
+  overflow-wrap: anywhere;
+}
+.clinic-notice .notice-label { margin: 0 0 3px; color: #863d2c; font: 700 .76rem/1.4 "VVC Noto", system-ui, sans-serif; }
+.clinic-notice h2 { margin: 0; font: 400 clamp(1.28rem, 2vw, 1.8rem)/1.18 var(--serif, Georgia, serif); }
+.clinic-notice .notice-text { margin: 5px 0 0; max-width: 85ch; font: 400 1rem/1.45 "VVC Noto", system-ui, sans-serif; white-space: pre-line; }
+@media (max-width: 600px) {
+  .clinic-notice { width: calc(100% - 28px); margin: 12px auto; padding: 12px 15px; }
+}
