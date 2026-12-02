@@ -1,0 +1,49 @@
+.vvc-reviews {
+  width: min(92%, 1176px);
+  margin-inline: auto;
+  padding-bottom: clamp(25px, 4vw, 54px);
+  color: #322421;
+}
+.vvc-reviews a:focus-visible {
+  outline: 3px solid #9d611d;
+  outline-offset: 3px;
+}
+.vvc-reviews .bread { margin-block-end: 0; }
+.vvc-reviews .rv-title {
+  margin: 0;
+  padding-block: clamp(19px, 2.35vw, 34px) clamp(15px, 2.3vw, 32px);
+  font: 400 clamp(2.45rem, 5.7vw, 5.25rem)/.99 var(--serif);
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+.vvc-reviews iframe {
+  display: block;
+  width: 100%;
+  height: 1px;
+  border: 0;
+}
+.rv-feed {
+  width: min(100%, 806px);
+  margin-inline: auto;
+  padding-block-start: 14px;
+  border-top: 1px solid #d4c6b3;
+}
+.rv-external {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #724734;
+  font: 700 .88rem/1.2 "VVC Noto", system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+@media (max-width: 700px) {
+  .vvc-reviews { width: calc(100% - 28px); }
+  .vvc-reviews .rv-title {
+    padding-block: 16px 6px;
+    font-size: clamp(2.23rem, 9.55vw, 3.35rem);
+  }
+}
+@media (min-width: 900px) {
+  .vvc-reviews .rv-title { padding-block: 24px 16px; }
+}

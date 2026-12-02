@@ -1,41 +1,11 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,follow">
-<meta http-equiv="x-dns-prefetch-control" content="off">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#963f2b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-X1+uklGbr0E2i/yT0w8r7sDEwny0Z9vJM2HYO99bjk8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Избранные отзывы · ВВЦ Волгоград</title>
-<link rel="stylesheet" href="assets/style.css?v=fb33944844">
-<script defer src="assets/clinic.js?v=8ba59cd5a7">
-</script>
-<script defer src="assets/app.js?v=d912e4b69f">
-</script>
-<link rel="stylesheet" href="assets/review-deck.css?v=468834b07f">
-<link rel="stylesheet" href="assets/legal-footer.css?v=3f20cba798">
-<link rel="stylesheet" href="assets/external-services.css?v=2a6c8b33c8">
-<script defer src="assets/external-services.js?v=568ed0e36d">
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0;url=reviews.html">
+  <title>Отзывы · ВВЦ Волгоград</title>
 </head>
-<body>
-<main data-section-title="Избранные отзывы">
-  <div class="vvc-reviews">
-    <nav class="bread" aria-label="Хлебные крошки"><a href="index.html">Главная</a> / <a href="reviews.html">Отзывы</a> / SmartWidgets</nav>
-    <div class="rv-head"><h1 class="rv-title">Избранные отзывы</h1></div>
-    <iframe src="assets/smartwidgets-preview.html" title="Избранные отзывы о ВВЦ с Яндекс Карт" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" style="width:100%;height:540px;border:0;display:block"></iframe>
-    <section class="rv-feed" aria-label="Ссылки на отзывы"><a class="rv-external" href="https://yandex.ru/maps/org/1066278690/reviews/" target="_blank" rel="noopener noreferrer">Все отзывы о клинике на Яндекс Картах</a></section>
-  </div>
-</main>
-<script>
-  const widgetFrame = document.querySelector('main iframe');
-  window.addEventListener('message', event => {
-    const height = event.data?.vvcReviewHeight;
-    if (event.source === widgetFrame.contentWindow && Number.isFinite(height) && height > 0) {
-      widgetFrame.style.height = Math.min(height, 12000) + 'px';
-    }
-  });
-</script>
-<footer class="site-footer"><div class="site-legal-links" role="navigation" aria-label="Документы и настройки"><a href="privacy.html">Политика конфиденциальности</a><a href="organization.html">Сведения о клинике</a><a href="rules.html">Правила оказания услуг</a><button type="button" hidden data-vvc-external-settings>Настройки cookie</button></div></footer></body></html>
+<body><a href="reviews.html">Перейти к отзывам о ВВЦ</a></body>
+</html>
