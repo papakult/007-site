@@ -698,3 +698,18 @@ body header .bar .head-services::after {content:none}
  .clinic-interior header .bar .menu {grid-area:menu;position:static}
  .clinic-interior header .bar nav {grid-column:1/-1;grid-row:2}
 }
+
+.lab-specialist > h2 { margin-bottom: 1.25rem; }
+
+.lab-specialist-info {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) minmax(0, 38rem);
+  align-items: start;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.lab-specialist-info h3 { margin: 0 0 .6rem; }
+.lab-specialist-info p { margin: .8rem 0 0; }
+@media (max-width: 600px) {
+  .lab-specialist-info { grid-template-columns: 1fr; }
+  .lab-specialist-info .portrait { width: min(100%, 11rem); }
+}

@@ -153,13 +153,25 @@ function startCoverFilm(){
  }
  sync();
 }
+function serviceSpecialist(d,section){
+ if(!d)return '';
+ const name='<h3>'+link(d.slug,d.name,'textlink')+'</h3>';
+ const summary='<p>'+esc(d.summary)+'</p>';
+ const heading='<h2>Специалист направления</h2>';
+ if(section==='lab'){
+  return '<section class="wrap content lab-specialist">'+heading+'<div class="lab-specialist-info">'+
+   portrait(d)+'<div>'+name+roleBadge(d)+summary+
+   d.details.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></div></section>';
+ }
+ return '<section class="wrap content article spaced">'+heading+name+summary+'</section>';
+}
 function service(s){
  title(s[1]);
  const d=doctors.find(d=>d.slug===s[8]);
  const rows=prices.map((p,i)=>({...p,i})).filter(p=>direction(p)===s[0]);
  const featured=rows.filter(p=>p.featuredInDirection);
  const previewRows=(featured.length?featured:rows).slice(0,5);
- return '<div class="wrap">'+crumb(s[1],['services','Услуги'])+'<div class="split pagehead"><div class="spaced"><div class="kicker">Услуги центра</div><h1>'+esc(s[1])+'</h1><p class="lead">'+esc(s[4])+'</p>'+actions()+'</div>'+img(s[3],s[1],'feature-img',true)+'</div></div><section class="block tint"><div class="wrap split"><h2>'+esc(s[5])+'</h2><p class="lead">'+esc(s[6])+'</p></div></section><section class="wrap block"><div class="sectiontop"><h2>Стоимость услуг</h2>'+link('prices','Все цены направления','btn',{direction:s[0]})+'</div>'+previewRows.map(priceRow).join('')+'</section>'+(d?'<section class="wrap content article spaced"><h2>Специалист направления</h2><h3>'+link(d.slug,d.name,'textlink')+'</h3><p>'+esc(d.summary)+'</p></section>':'')}
+ return '<div class="wrap">'+crumb(s[1],['services','Услуги'])+'<div class="split pagehead"><div class="spaced"><div class="kicker">Услуги центра</div><h1>'+esc(s[1])+'</h1><p class="lead">'+esc(s[4])+'</p>'+actions()+'</div>'+img(s[3],s[1],'feature-img',true)+'</div></div><section class="block tint"><div class="wrap split"><h2>'+esc(s[5])+'</h2><p class="lead">'+esc(s[6])+'</p></div></section><section class="wrap block"><div class="sectiontop"><h2>Стоимость услуг</h2>'+link('prices','Все цены направления','btn',{direction:s[0]})+'</div>'+previewRows.map(priceRow).join('')+'</section>'+serviceSpecialist(d,s[0])}
 function bio(d){title(d.name);return '<div class="wrap">'+crumb(d.name,['team','Врачи'])+'<section class="pagehead split staff-bio"><div class="bio-portrait">'+portrait(d,true)+'</div><div class="spaced">'+roleBadge(d)+'<h1>'+personName(d)+'</h1><p class="lead">'+esc(d.summary)+'</p>'+(/администратор|учредитель/i.test(d.role)?'':callPanel())+'<div class="actions">'+link('team','Вся команда','btn')+'</div>'+'</div></section></div>'+(d.details.length?'<section class="block tint"><div class="wrap split"><h2>Образование<br>и опыт</h2><div class="article">'+d.details.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></div></section>':'')}
 function about(){
  title('О центре');
