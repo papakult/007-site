@@ -351,6 +351,13 @@ footer{border:0;padding:0}.wrap:where(footer *){border-top:1px solid var(--line)
 .clinic-interior .cost-entry{border:0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;padding:15px 6px;margin:0}
 .clinic-interior .cost-entry:hover{background:#f6ece3}
 .clinic-interior .cost-entry strong{font-variant-numeric:tabular-nums}
+.cost-entry .cost-range{
+ justify-self:end;
+ white-space:nowrap;
+ padding:3px 8px;
+ border:1px solid #d4b6a5;
+ border-radius:4px;
+}
 .clinic-interior .procedure-lower{padding-block:clamp(24px,4vw,55px)}
 .clinic-interior .tariff-box :is(td,th){border-color:#967365}
 .clinic-interior .tariff-box .single-cost strong{font-size:clamp(2.3rem,4vw,4rem)}
@@ -383,6 +390,7 @@ footer{border:0;padding:0}.wrap:where(footer *){border-top:1px solid var(--line)
  .reading-index{position:static}
  .journal-index{grid-template-columns:1fr;gap:30px}
  .clinic-interior .cost-entry .details-button{justify-self:end}
+ .cost-entry .cost-range{justify-self:start}
  .clinic-interior .price-layout aside{padding:14px}
 }
 @media(max-width:440px){.clinic-interior .service-directory{grid-template-columns:1fr}.clinic-interior .service-directory .card:not(:first-child){display:grid;grid-template-columns:32% 1fr;align-items:center;gap:14px}.clinic-interior .service-directory .card:not(:first-child) img{aspect-ratio:1.1}.clinic-interior .service-directory .caption p{font-size:.88rem}.clinic-interior .service-directory .caption h3{font-size:1.45rem}.clinic-interior .service-directory .arrow{display:none}}

@@ -89,12 +89,16 @@ function teamPage(){
  sections.filter(([,members])=>members.length).map(([label,members])=>'<section class="staff-section"><h2>'+esc(label)+'</h2><div class="staff-grid">'+members.map(personCard).join('')+'</div></section>').join('')+'</div>';
 }
 const pricesFor=s=>prices.map((p,i)=>({...p,i})).filter(p=>(p.category+' '+p.name).toLowerCase().includes(s.toLowerCase()));
+const priceRangeSeparator=' – ';
+function moneyRange(low,high){
+ return Number(low).toLocaleString('ru-RU')+priceRangeSeparator+Number(high).toLocaleString('ru-RU')+'\u00a0₽';
+}
 function money(value){
  return String(value).split('\n').map(line=>{
   const match=line.trim().match(/^(от\s+)?(\d+)(?:\s+(за .+))?$/i);
   if(!match){
-   const range=line.trim().match(/^(?:от )?(\d+)\s*(?:до|[-–])\s*(\d+)$/);
-   return range?Number(range[1]).toLocaleString('ru-RU')+'–'+Number(range[2]).toLocaleString('ru-RU')+' ₽':line;
+   const range=line.trim().match(/^(?:от )?(\d+)\s*(?:до|[-–—])\s*(\d+)$/);
+   return range?moneyRange(range[1],range[2]):line;
   }
   return (match[1]||'')+Number(match[2]).toLocaleString('ru-RU')+' ₽'+(match[3]?' '+match[3]:'');
  }).join(' / ');
@@ -108,7 +112,9 @@ function priceVariant(p){
 }
 function priceRow(p){
  const url=href(procedurePage(p.i)), variant=priceVariant(p);
- return '<a class="cost-entry" href="'+esc(url)+'"><span class="cost-name">'+esc(p.name)+(variant?'<small>'+esc(variant)+'</small>':'')+'</span><strong>'+esc(summaryMoney(p))+'</strong><span class="details-button">Подробнее <span aria-hidden="true">→</span></span></a>';
+ const price=summaryMoney(p);
+ const rangeClass=price.includes(priceRangeSeparator)?' class="cost-range"':'';
+ return '<a class="cost-entry" href="'+esc(url)+'"><span class="cost-name">'+esc(p.name)+(variant?'<small>'+esc(variant)+'</small>':'')+'</span><strong'+rangeClass+'>'+esc(price)+'</strong><span class="details-button">Подробнее <span aria-hidden="true">→</span></span></a>';
 }
 function callPanel(){
   const primary='<div class="callbox">'+icon('phone')+'<div><strong class="call-title">Позвонить в клинику</strong><div class="call-numbers">'+phoneLinks()+'</div></div></div>';
@@ -231,7 +237,7 @@ function itemImage(p){
 const summaryMoney=p=>{
  const lines=p.price.split('\n');
  if(lines.length>1&&lines.every(s=>/^\d+$/.test(s.trim()))){
-  const amounts=lines.map(Number);return Number(Math.min(...amounts)).toLocaleString('ru-RU')+'–'+money(String(Math.max(...amounts)));
+  const amounts=lines.map(Number);return moneyRange(Math.min(...amounts),Math.max(...amounts));
  }
  if(p.price.includes('(Стандарт) или'))return p.price.replace(/(\d+) \(/g,(_,v)=>Number(v).toLocaleString('ru-RU')+' ₽ (');
  return money(p.price);
