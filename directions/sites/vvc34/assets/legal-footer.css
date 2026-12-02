@@ -115,10 +115,9 @@
     color: #843a2a;
   }
   .footer-contact__brand .crossmark {
-    width: 29px;
-    background: currentColor;
+    width: 32px;
+    color: inherit;
   }
-  .footer-contact__brand .crossmark i { background: #fbf2e7; }
   .footer-contact__brand b {
     font-size: 2rem;
     line-height: 1;

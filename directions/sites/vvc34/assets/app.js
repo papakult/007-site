@@ -24,7 +24,15 @@ const navSection = page==='equipment'?'about':data.doctors.some(d=>d.slug===page
   (data.articles||[]).some(a=>a.slug===page)?'articles':
   /^procedure-/.test(page)?'prices':page;
 const homePage = page === 'index';
-const brandMark='<span aria-hidden="true" class="crossmark"><i></i></span><b>ВВЦ</b>';
+// Shape from the clinic's original cross and paw (vvc34.ru, logo_plus_1x.png).
+const brandMark=`<svg class="crossmark" viewBox="5.5 4.75 108 108" fill="currentColor" aria-hidden="true" focusable="false">
+ <path d="M41.5 4.75h36v36h-36z M5.5 40.75h36v36h-36z M77.5 40.75h36v36h-36z M41.5 76.75h36v36h-36z"/>
+ <circle cx="59.1" cy="63.3" r="10.3"/>
+ <ellipse cx="48.1" cy="53.2" rx="2.4" ry="4" transform="rotate(-33 48.1 53.2)"/>
+ <ellipse cx="54.5" cy="49" rx="2.4" ry="4" transform="rotate(-7 54.5 49)"/>
+ <ellipse cx="62.4" cy="49" rx="2.4" ry="4" transform="rotate(20 62.4 49)"/>
+ <ellipse cx="70.1" cy="51.8" rx="2.4" ry="4" transform="rotate(29 70.1 51.8)"/>
+</svg><b>ВВЦ</b>`;
 const clinicName='Волгоградский ветеринарный центр';
 const clinicSpecialty='хирургии и травматологии';
 const brand=brandMark+'<small>'+clinicName+' '+clinicSpecialty+'</small>';

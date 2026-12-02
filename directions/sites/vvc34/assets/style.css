@@ -160,8 +160,7 @@ header{background:var(--rust);color:var(--cream)}
 .bar{gap:clamp(10px,1.35vw,22px);min-height:clamp(70px,6.5vw,100px)}
 .brand b{font-size:clamp(1.8rem,2.45vw,2.6rem);letter-spacing:-.035em}
 .brand small{display:block;font-size:clamp(.68rem,.86vw,.9rem);max-width:clamp(130px,16.4vw,235px);font-weight:700}
-.crossmark{display:grid;place-items:center;flex-shrink:0;width:clamp(25px,2.7vw,42px);aspect-ratio:1;background:var(--cream);clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
-.crossmark i{display:block;width:28%;height:28%;background:var(--rust);border-radius:50%}
+.crossmark{display:block;flex-shrink:0;width:clamp(32px,2.7vw,42px);height:auto;aspect-ratio:1;color:var(--cream)}
 .bar nav{margin:auto;gap:clamp(.75rem,1.85vw,1.8rem)}
 .bar nav a,.header-hours{white-space:nowrap}
 .header-hours{font-size:clamp(.72rem,.82vw,.92rem)}
