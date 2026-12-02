@@ -1,6 +1,5 @@
 /* Keep optional media and its controls out of the layout until requested. */
-[data-vvc-map-blocked][hidden], [data-vvc-when-blocked][hidden], [data-vvc-when-allowed][hidden],
-[data-vvc-external-settings][hidden], img[data-vvc-external-src]:not([src]) { display: none !important; }
+[data-vvc-map-blocked][hidden], [data-vvc-external-settings][hidden] { display: none !important; }
 
 .vvc-ext-dialog {
   box-sizing: border-box;
@@ -73,14 +72,12 @@ button.vvc-ext-link { min-height: 44px; text-align: start; }
   background: var(--rust); color: #fffaf4; font: inherit; font-size: .9rem;
 }
 .vvc-map-enable:hover { background: var(--rust-dark); }
-.vvc-map-caption p, .vvc-photo-note p { font-size: .88rem; line-height: 1.45; color: var(--muted); }
+.vvc-map-caption p { font-size: .88rem; line-height: 1.45; color: var(--muted); }
 .vvc-map-caption p { grid-column: 1/-1; }
 @media (max-width: 440px) {
   .vvc-map-caption { grid-template-columns: 1fr; }
   .vvc-map-enable { justify-self: start; }
 }
-.vvc-photo-note { padding: 12px 16px 4px; border: 1px solid var(--line); border-radius: 6px; }
-
 @media (max-width: 760px) {
   .contact-location__map iframe { height: clamp(320px, 46svh, 400px); }
 }

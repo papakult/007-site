@@ -3,7 +3,6 @@
 
   const key = 'vvc34.externalServices';
   const version = 2;
-  const defaults = {map: false, photos: false};
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const actionSelector = '[data-vvc-external-settings]';
   let dialog;
@@ -11,7 +10,6 @@
   let returnRegion;
   let timer;
   let lastMap;
-  let lastPhotos;
   let memoryOnly = false;
   let choice = null;
 
@@ -20,9 +18,9 @@
       const record = JSON.parse(localStorage.getItem(key));
       if (!record || !Number.isFinite(record.expires) || record.expires <= Date.now()) return null;
       if (record.version === 1 && typeof record.allowed === 'boolean') {
-        return {version, map: record.allowed, photos: record.allowed, expires: record.expires};
+        return {version, map: record.allowed, expires: record.expires};
       }
-      return record.version === version && typeof record.map === 'boolean' && typeof record.photos === 'boolean'
+      return record.version === version && typeof record.map === 'boolean'
         ? record : null;
     } catch {
       return null;
@@ -30,7 +28,7 @@
   }
 
   function apply() {
-    const {map, photos} = choice || defaults;
+    const map = choice?.map ?? false;
     if (map !== lastMap) {
       document.querySelectorAll('[data-vvc-map-blocked]').forEach(node => { node.hidden = map; });
       document.querySelectorAll('template[data-vvc-external-map]').forEach(template => {
@@ -40,16 +38,6 @@
       });
       lastMap = map;
     }
-    if (photos !== lastPhotos) {
-      document.querySelectorAll('[data-vvc-when-blocked]').forEach(node => { node.hidden = photos; });
-      document.querySelectorAll('[data-vvc-when-allowed]').forEach(node => { node.hidden = !photos; });
-      document.querySelectorAll('img[data-vvc-external-src]').forEach(img => {
-        if (photos) img.src = img.dataset.vvcExternalSrc;
-        else img.removeAttribute('src');
-      });
-      lastPhotos = photos;
-    }
-
     window.clearTimeout(timer);
     if (choice) {
       // Browser timers accept a signed 32-bit delay. Recheck longer lifetimes in steps.
@@ -60,19 +48,16 @@
   function sync() {
     if (!memoryOnly) choice = readChoice();
     if (choice && choice.expires <= Date.now()) choice = null;
-    const {map, photos} = choice || defaults;
-    if (dialog?.open && (lastMap !== map || lastPhotos !== photos)) updateOptions();
+    if (dialog?.open && lastMap !== (choice?.map ?? false)) updateOptions();
     apply();
   }
 
   function updateOptions() {
-    const {map, photos} = choice || defaults;
-    dialog.querySelector('[data-vvc-map]').checked = map;
-    dialog.querySelector('[data-vvc-photos]').checked = photos;
+    dialog.querySelector('[data-vvc-map]').checked = choice?.map ?? false;
   }
 
-  function save(map, photos) {
-    choice = {version, map, photos, expires: Date.now() + lifetime};
+  function save(map) {
+    choice = {version, map, expires: Date.now() + lifetime};
     try {
       localStorage.setItem(key, JSON.stringify(choice));
       memoryOnly = false;
@@ -91,24 +76,23 @@
       dialog.setAttribute('aria-labelledby', 'vvc-ext-title');
       dialog.setAttribute('aria-describedby', 'vvc-ext-explanation');
       dialog.innerHTML = `
-        <h2 id="vvc-ext-title">Внешние сервисы Яндекса</h2>
-        <p id="vvc-ext-explanation">При загрузке карты или фотографий Яндекс получает IP-адрес и сведения о браузере и может использовать cookie и статистику.</p>
+        <h2 id="vvc-ext-title">Настройки карты Яндекса</h2>
+        <p id="vvc-ext-explanation">При загрузке карты Яндекс получает IP-адрес и сведения о браузере и может использовать cookie и статистику.</p>
         <div class="vvc-ext-services">
           <label><input type="checkbox" data-vvc-map> Карта на странице контактов</label>
-          <label><input type="checkbox" data-vvc-photos> Фотографии и аватары в отзывах</label>
         </div>
         <p>Выбор сохраняется в этом браузере на 180 дней.</p>
         <a class="vvc-ext-link" href="privacy.html#cookies">Подробнее о cookie</a>
         <div class="vvc-ext-options">
-          <button type="button" data-vvc-deny>Отключить всё</button>
+          <button type="button" data-vvc-deny>Отключить карту</button>
           <button type="button" data-vvc-save>Сохранить выбор</button>
         </div>
         <button type="button" class="vvc-ext-close" aria-label="Закрыть настройки" autofocus>×</button>`;
       document.body.append(dialog);
       dialog.addEventListener('keydown', event => event.stopPropagation());
-      dialog.querySelector('[data-vvc-deny]').addEventListener('click', () => save(false, false));
+      dialog.querySelector('[data-vvc-deny]').addEventListener('click', () => save(false));
       dialog.querySelector('[data-vvc-save]').addEventListener('click', () => {
-        save(dialog.querySelector('[data-vvc-map]').checked, dialog.querySelector('[data-vvc-photos]').checked);
+        save(dialog.querySelector('[data-vvc-map]').checked);
       });
       dialog.querySelector('.vvc-ext-close').addEventListener('click', () => dialog.close());
       dialog.addEventListener('close', () => {
@@ -132,7 +116,7 @@
   const showMap = document.querySelector('[data-vvc-show-map]');
   showMap?.addEventListener('click', () => {
     sync();
-    save(true, (choice || defaults).photos);
+    save(true);
     document.querySelector('.contact-location__map iframe')?.focus({preventScroll: true});
   });
   document.addEventListener('click', event => {

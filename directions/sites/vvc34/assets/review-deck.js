@@ -8,21 +8,9 @@ function bindVvcReviewDeck(root = document) {
   const cards = Array.from(stack.children).filter(node => node.matches('article.deck-card'));
   if (!cards.length) return;
   carousel.dataset.deckReady = 'true';
-  const indexForKey = new Map(cards.map((card, index) => [card.dataset.key, index]));
   const previous = page.querySelector('.deck-prev');
   const next = page.querySelector('.deck-next');
   const count = page.querySelector('.deck-count');
-  const strip = page.querySelector('.deck-photo-strip');
-  const photoPrev = page.querySelector('.deck-photo-prev');
-  const photoNext = page.querySelector('.deck-photo-next');
-  const thumbs = Array.from(strip?.querySelectorAll('.deck-photo[data-target]') || []);
-  const thumbsForKey = new Map();
-  for (const thumb of thumbs) {
-    const key = thumb.dataset.target;
-    if (!thumbsForKey.has(key)) thumbsForKey.set(key, []);
-    thumbsForKey.get(key).push(thumb);
-    thumb.removeAttribute('aria-current');
-  }
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let selected = 0;
   let painted = [];
@@ -67,24 +55,6 @@ function bindVvcReviewDeck(root = document) {
     setDisabled(next, selected === cards.length - 1);
   }
 
-  function revealThumb(button) {
-    const rail = strip.getBoundingClientRect();
-    const thumb = button.getBoundingClientRect();
-    const left = rail.left + strip.clientLeft;
-    const right = left + strip.clientWidth;
-    const delta = thumb.left < left ? thumb.left - left : thumb.right > right ? thumb.right - right : 0;
-    if (Math.abs(delta) > 1) strip.scrollBy({left: delta, behavior: motion.matches ? 'instant' : 'smooth'});
-  }
-
-  function markPhotos(key, active, reveal = true) {
-    const group = thumbsForKey.get(key) || [];
-    for (const thumb of group) {
-      if (active) thumb.setAttribute('aria-current', 'true');
-      else thumb.removeAttribute('aria-current');
-    }
-    if (active && reveal && group.length) revealThumb(group[0]);
-  }
-
   function finishAnimation() {
     window.clearTimeout(animationTimer);
     if (transient) {
@@ -103,7 +73,7 @@ function bindVvcReviewDeck(root = document) {
     if (id != null && viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
   }
 
-  function navigate(index, fromGallery = false) {
+  function navigate(index) {
     resetDrag();
     if (index < 0 || index >= cards.length || index === selected) return;
     finishAnimation();
@@ -112,7 +82,6 @@ function bindVvcReviewDeck(root = document) {
     if (old.contains(document.activeElement)) viewport.focus({preventScroll: true});
     old.inert = true;
     old.setAttribute('aria-hidden', 'true');
-    markPhotos(old.dataset.key, false);
 
     selected = index;
     if (!motion.matches && Math.abs(step) === 1) {
@@ -126,7 +95,6 @@ function bindVvcReviewDeck(root = document) {
       animationTimer = window.setTimeout(finishAnimation, 360);
     }
     render();
-    markPhotos(cards[index].dataset.key, true, !fromGallery);
   }
 
   previous?.addEventListener('click', () => navigate(selected - 1));
@@ -186,30 +154,7 @@ function bindVvcReviewDeck(root = document) {
   window.addEventListener('blur', resetDrag);
   motion.addEventListener('change', () => { if (motion.matches) finishAnimation(); });
 
-  if (strip && thumbs.length) {
-    strip.addEventListener('click', event => {
-      const thumb = event.target.closest('.deck-photo[data-target]');
-      const index = thumb && indexForKey.get(thumb.dataset.target);
-      if (Number.isInteger(index)) navigate(index, true);
-    });
-    function updateRail() {
-      setDisabled(photoPrev, strip.scrollLeft <= 1);
-      setDisabled(photoNext, strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1);
-    }
-    function pageRail(direction) {
-      const pitch = thumbs.length > 1
-        ? thumbs[1].getBoundingClientRect().left - thumbs[0].getBoundingClientRect().left
-        : strip.clientWidth;
-      strip.scrollBy({left: direction * pitch * 3, behavior: motion.matches ? 'instant' : 'smooth'});
-    }
-    photoPrev?.addEventListener('click', () => pageRail(-1));
-    photoNext?.addEventListener('click', () => pageRail(1));
-    strip.addEventListener('scroll', updateRail, {passive: true});
-    if ('ResizeObserver' in window) new ResizeObserver(updateRail).observe(strip);
-    updateRail();
-  }
   render();
-  markPhotos(cards[0].dataset.key, true, false);
 }
 
 if (document.readyState === 'loading') {
