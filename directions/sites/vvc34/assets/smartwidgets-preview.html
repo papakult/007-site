@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-eval' 'sha256-xs6EPf1iqe66SWFIs3MwZjbdkiQcdRYOuGprRv6WLcs=' https://res.smartwidgets.ru; style-src 'unsafe-inline' https://res.smartwidgets.ru; img-src data: https://res.smartwidgets.ru; connect-src https://api.smartwidgets.ru https://res.smartwidgets.ru; font-src data: https://res.smartwidgets.ru; base-uri 'none'; form-action 'none'">
+  <title>Отзывы ВВЦ с Яндекс Карт</title>
+  <style>body { margin: 0; font-family: system-ui, sans-serif; }</style>
+</head>
+<body>
+  <div class="sw-app" data-app="30c286b6513230c4970e28e3e018cc30" data-sw-type="review_yandex_map"></div>
+  <script async src="https://res.smartwidgets.ru/app.js"></script>
+<script>
+  new ResizeObserver(() => {
+    const height = Math.ceil(document.body.getBoundingClientRect().height);
+    if (height > 0) parent.postMessage({vvcReviewHeight: height}, '*');
+  }).observe(document.body);
+</script>
+</body>
+</html>
