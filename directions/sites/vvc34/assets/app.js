@@ -18,7 +18,7 @@ const phones=[['+7 (8442) 26-99-08','78442269908'],['+7 (927) 524-97-88','792752
 const clinicMapUrl='https://yandex.ru/maps/org/1066278690/';
 const phoneLinks=(buttons=false)=>phones.map(([name,tel])=>'<a href="tel:+'+tel+'"'+(buttons?' class="btn primary">'+icon('phone'):'>')+esc(name)+'</a>').join('');
 const actions=()=>'<div class="actions">'+phoneLinks(true)+'</div>';
-const nav=[['about','О центре'],['team','Врачи'],['prices','Цены'],['articles','Наши статьи'],['reviews','Отзывы'],['contacts','Контакты']];
+const nav=[['about','О центре'],['team','Врачи'],['prices','Цены'],['articles','Полезное'],['reviews','Отзывы'],['contacts','Контакты']];
 function svcIsActive(){return page==='services'||services.some(s=>s[0]===page)}
 const navSection = page==='equipment'?'about':data.doctors.some(d=>d.slug===page)?'team':
   (data.articles||[]).some(a=>a.slug===page)?'articles':
@@ -307,9 +307,9 @@ function bindPrices(){
 const articles=data.articles||[];
 const currentArticle=articles.find(a=>a.slug===page);
 function articleListing(){
- title('Наши статьи');
- return `<section class="wrap paper-index"><div class="paper-mast"><h1>Наши статьи</h1><p>Материалы клиники и обзоры исследований для владельцев собак и кошек</p></div>
- <div class="paper-stories">${articles.map((a,i)=>`<a class="paper-story" href="${esc(href(a.slug))}">${img(a.image,'','',i===0)}<div><h2>${esc(a.title)}</h2><p>${esc(a.dek)}</p><span class="paper-read">Читать статью</span></div></a>`).join('')}</div></section>`;
+ title('Полезное');
+ return `<section class="wrap paper-index"><div class="paper-mast"><h1>Полезное</h1><p>Материалы клиники и обзоры исследований для владельцев собак и кошек</p></div>
+ <div class="paper-stories">${articles.map((a,i)=>`<a class="paper-story" href="${esc(href(a.slug))}">${img(a.image,'','',i===0)}<div><h2>${esc(a.title)}</h2><p>${esc(a.dek)}</p><span class="paper-read">Читать</span></div></a>`).join('')}</div></section>`;
 }
 function articlePage(a){
  title(a.title);
@@ -322,23 +322,23 @@ function articlePage(a){
  const credit=a.credit?`<figcaption>${esc(a.credit.label)} · <a href="${esc(a.credit.url)}">${esc(a.credit.author)}</a> · <a href="${esc(a.credit.licenseUrl)}">${esc(a.credit.license)}</a></figcaption>`:'';
  const marked=t=>esc(t).replace(/\[(\d+)\]/g,(mark,n)=>a.sources[n-1]?`<a class="cite" aria-label="Источник ${n}" href="${esc(a.sources[n-1].url)}">${mark}</a>`:mark);
  const direction=svc(a.service);
- return `<article class="wrap edition"><div class="edition-strip">${link('articles','Все статьи')}<span>Демонстрационный материал</span></div>
+ return `<article class="wrap edition"><div class="edition-strip">${link('articles','Все материалы')}<span>Демонстрационный материал</span></div>
  <div class="edition-spread"><div class="edition-cover"><h1>${esc(a.title)}</h1><p>${esc(a.dek)}</p><figure>${img(a.image,a.alt,'',true)}${credit}</figure></div>
  <div class="edition-leaf"><div class="edition-controls"><label for="leaf-index">Содержание</label><select id="leaf-index">${[...a.sections.map(s=>s.heading),'Источники'].map((t,i)=>`<option value="${i+1}">${esc(t)}</option>`).join('')}</select></div>
  <div class="leaf-body">${a.sections.map(part=>`<section class="print-leaf"><h2 tabindex="-1">${esc(part.heading)}</h2>${part.paragraphs.map(t=>'<p>'+marked(t)+'</p>').join('')}</section>`).join('')}
  <section class="print-leaf"><h2 tabindex="-1">Источники</h2><ol>${a.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('')}</ol>
- <div class="end-links">${direction?link(direction[0],direction[1]):''}${other!==a?link(other.slug,'Следующая статья — '+other.title):''}</div></section></div>
+ <div class="end-links">${direction?link(direction[0],direction[1]):''}${other!==a?link(other.slug,'Следующий материал: '+other.title):''}</div></section></div>
  <nav class="folio" aria-label="Перелистывание статьи"><button type="button" data-step="-1">Назад</button><span role="status"></span><button type="button" data-step="1">Далее</button></nav></div></div></article>`;
 }
 function clinicArticlePage(article,next){
  const sections=article.sections.map(section=>`<section class="print-leaf"><h2>${esc(section.heading)}</h2>${section.paragraphs.map(text=>`<p>${esc(text)}</p>`).join('')}</section>`).join('');
  const sources=article.sources.map(source=>`<li><a href="${esc(source.url)}">${esc(source.title)}</a></li>`).join('');
  return `<article class="wrap edition clinic-article">
- <div class="edition-strip">${link('articles','Все статьи')}<span>По материалам ВВЦ</span></div>
+ <div class="edition-strip">${link('articles','Все материалы')}<span>По материалам ВВЦ</span></div>
  <div class="edition-spread"><div class="edition-cover"><h1>${esc(article.title)}</h1><p>${esc(article.dek)}</p><figure>${img(article.image,article.alt,'',true)}<figcaption>Иллюстрация</figcaption></figure></div>
  <div class="edition-leaf clinic-article__text">${sections}
  <div class="clinic-article__sources"><h2>Источники</h2><ul>${sources}</ul></div>
- <div class="clinic-article__next">${link(next.slug,'Следующая статья: '+next.title)}</div>
+ <div class="clinic-article__next">${link(next.slug,'Следующий материал: '+next.title)}</div>
  </div></div></article>`;
 }
 function bindEdition(a){
