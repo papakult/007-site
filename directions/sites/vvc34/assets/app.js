@@ -225,13 +225,13 @@ function procedure(i){
  const name=p.name.replace(/\s+/g,' ').trim();
  const other=prices.map((x,j)=>({...x,i:j})).filter(x=>x.i!==i&&x.category===p.category).slice(0,3);
  title(name);
- const imageKey=itemImage(p);
+ const imageKey=p.image||itemImage(p);
  const attribution=photoCredits[imageKey];
  const credit=attribution?'<figcaption>Иллюстрация · <a rel="noreferrer" href="'+esc(attribution.source)+'">'+esc(attribution.creator)+'</a> · <a rel="noreferrer" href="'+esc(attribution.license_url)+'">'+esc(attribution.license)+'</a> · адаптация WebP</figcaption>':'';
  const visit=procedureVisit(p,section);
  return '<div class="wrap procedure-wrap">'+crumb(name,['prices','Услуги и цены'])+
  '<section class="procedure-cover"><div><div class="kicker">'+esc(category)+'</div><h1>'+esc(name)+'</h1><p class="lead">'+esc(p.description)+'</p></div>'+
- '<figure>'+img(imageKey,attribution?.alt||'Иллюстрация направления «'+section[1]+'»','procedure-photo',true)+credit+'</figure></section>'+
+ '<figure>'+img(imageKey,p.imageAlt||attribution?.alt||'Иллюстрация направления «'+section[1]+'»','procedure-photo',true)+credit+'</figure></section>'+
  '<div class="procedure-lower"><section class="tariff-box"><h2>Стоимость</h2>'+tariff(p)+'</section>'+
  '<section class="visit-box"><h2>'+esc(visit[0])+'</h2><p>'+esc(visit[1])+'</p>'+callPanel()+'</section></div>'+
  '<div class="sectiontop related-head"><h2>В этом разделе</h2>'+link('prices','Все цены раздела','btn',{category:p.category})+'</div>'+
