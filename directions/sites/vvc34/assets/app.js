@@ -481,4 +481,5 @@ if (homePage && managedNotice?.published) {
  const header=root.querySelector('header');
  if(header)header.after(banner);else root.prepend(banner);
 }
+window.dispatchEvent(new Event('pageshow'));
 })();
