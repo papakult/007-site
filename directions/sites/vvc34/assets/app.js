@@ -115,9 +115,10 @@ function priceVariant(p){
 }
 function priceRow(p){
  const url=href(procedurePage(p.i)), variant=priceVariant(p);
- const price=summaryMoney(p);
+ const price=summaryMoney(p).replaceAll('₽','р');
  const rangeClass=price.includes(priceRangeSeparator)?' class="cost-range"':'';
- return '<a class="cost-entry" href="'+esc(url)+'"><span class="cost-name">'+esc(p.name)+(variant?'<small>'+esc(variant)+'</small>':'')+'</span><strong'+rangeClass+'>'+priceMarkup(price)+'</strong><span class="details-button">Подробнее <span aria-hidden="true">→</span></span></a>';
+ const amount='<strong'+rangeClass+'><span aria-hidden="true">-</span>'+priceMarkup(price)+'<span aria-hidden="true"> -</span></strong>';
+ return '<a class="cost-entry" href="'+esc(url)+'"><span class="cost-name">'+esc(p.name)+(variant?'<small>'+esc(variant)+'</small>':'')+'</span>'+amount+'<span class="details-button">Подробнее <span aria-hidden="true">→</span></span></a>';
 }
 function callPanel(){
   const primary='<div class="callbox">'+icon('phone')+'<div><strong class="call-title">Позвонить в клинику</strong><div class="call-numbers">'+phoneLinks()+'</div></div></div>';
