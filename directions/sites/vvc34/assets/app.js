@@ -205,7 +205,16 @@ function contact(){
  <p class="reception-mail">Электронная почта<br><a href="mailto:volgovet@mail.ru">volgovet@mail.ru</a></p></section></div></section>`;
 }
 const cats=[...new Set(prices.map(p=>p.category))];
-const photoCredits={"reptile": {"file": "reptile.webp", "source": "https://www.pexels.com/photo/close-up-shot-of-a-bearded-dragon-13028640/", "creator": "Kostiantyn Klymovets", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "changes": "Уменьшено и преобразовано в WebP", "alt": "Бородатая агама в террариуме"}, "rodent": {"file": "rodent.webp", "source": "https://www.pexels.com/photo/adorable-guinea-pig-sitting-on-a-cozy-blanket-30468830/", "creator": "Vika Glitter", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "changes": "Уменьшено и преобразовано в WebP", "alt": "Морская свинка на мягкой подстилке"}, "grooming": {"file": "grooming.webp", "source": "https://www.pexels.com/photo/dog-groomer-trimming-dogs-nails-19145872/", "creator": "Goochie Poochie Grooming", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "changes": "Уменьшено и преобразовано в WebP", "alt": "Уход за лапой собаки"}, "ward": {"file": "ward.webp", "source": "https://commons.wikimedia.org/wiki/File:Animals_Hospitalization_cages.jpg", "creator": "Ariel Palmon", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "changes": "Уменьшено и преобразовано в WebP", "alt": "Боксы ветеринарного стационара, иллюстрация"}, "radiograph": {"file": "radiograph.webp", "source": "https://commons.wikimedia.org/wiki/File:Radiographie_thoracique_chien.jpg", "creator": "Ophélie TISSIER", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "changes": "Уменьшено и преобразовано в WebP", "alt": "Рентгенограмма грудной клетки собаки в боковой проекции"}, "dental": {"file": "dental.webp", "source": "https://www.pexels.com/photo/a-veterinarian-examining-a-dog-teeth-6235115/", "creator": "Tima Miroshnichenko", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "changes": "Уменьшено и преобразовано в WebP", "alt": "Осмотр зубов собаки ветеринарным врачом"}, "microchip": {"source": "https://www.flickr.com/photos/87296837@N00/17400108206", "creator": "Tony Webster", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "alt": "Сканер и микрочип для идентификации животного"}};
+const procedureImageAlt={
+ rodent:'Рыже-белая морская свинка на светлой льняной подстилке',
+ grooming:'Собаке вычёсывают шерсть мягкой щёткой',
+ catGrooming:'Коту вытирают лапу мягким полотенцем',
+ dental:'Ветеринарный врач осматривает зубы собаки',
+ microchip:'Врач подносит сканер микрочипа к холке кошки',
+ radiograph:'Цифровая рентгеновская установка с ветеринарным столом',
+ reptile:'Сухопутная черепаха на светлой поверхности',
+ ward:'Бигль на мягкой подстилке в боксе стационара'
+};
 function direction(p){
  const text=(p.category+' '+p.name).toLowerCase();
  if(/лапаротом/.test(p.name.toLowerCase()))return 'surgery';
@@ -256,12 +265,10 @@ function procedure(i){
  const other=prices.map((x,j)=>({...x,i:j})).filter(x=>x.i!==i&&x.category===p.category).slice(0,3);
  title(name);
  const imageKey=p.image||itemImage(p);
- const attribution=photoCredits[imageKey];
- const credit=attribution?'<figcaption>Иллюстрация · <a rel="noreferrer" href="'+esc(attribution.source)+'">'+esc(attribution.creator)+'</a> · <a rel="noreferrer" href="'+esc(attribution.license_url)+'">'+esc(attribution.license)+'</a> · адаптация WebP</figcaption>':'';
  const visit=procedureVisit(p,section);
  return '<div class="wrap procedure-wrap">'+crumb(name,['prices','Услуги и цены'])+
  '<section class="procedure-cover"><div><div class="kicker">'+esc(category)+'</div><h1>'+esc(name)+'</h1><p class="lead">'+esc(p.description)+'</p></div>'+
- '<figure>'+img(imageKey,p.imageAlt||attribution?.alt||'Иллюстрация направления «'+section[1]+'»','procedure-photo',true)+credit+'</figure></section>'+
+ '<figure>'+img(imageKey,p.imageAlt||procedureImageAlt[imageKey]||section[1],'procedure-photo',true)+'</figure></section>'+
  '<div class="procedure-lower"><section class="tariff-box"><h2>Стоимость</h2>'+tariff(p)+'</section>'+
  '<section class="visit-box"><h2>'+esc(visit[0])+'</h2><p>'+esc(visit[1])+'</p>'+callPanel()+'</section></div>'+
  '<div class="sectiontop related-head"><h2>В этом разделе</h2>'+link('prices','Все цены раздела','btn',{category:p.category})+'</div>'+
@@ -349,11 +356,10 @@ function articlePage(a){
  document.head.append(metadata);
  const other=articles[(articles.indexOf(a)+1)%articles.length];
  if(a.clinicArticle) return clinicArticlePage(a,other);
- const credit=a.credit?`<figcaption>${esc(a.credit.label)} · <a href="${esc(a.credit.url)}">${esc(a.credit.author)}</a> · <a href="${esc(a.credit.licenseUrl)}">${esc(a.credit.license)}</a></figcaption>`:'';
  const marked=t=>esc(t).replace(/\[(\d+)\]/g,(mark,n)=>a.sources[n-1]?`<a class="cite" aria-label="Источник ${n}" href="${esc(a.sources[n-1].url)}">${mark}</a>`:mark);
  const direction=svc(a.service);
  return `<article class="wrap edition"><div class="edition-strip">${link('articles','Все материалы')}<span>Демонстрационный материал</span></div>
- <div class="edition-spread"><div class="edition-cover"><h1>${esc(a.title)}</h1><p>${esc(a.dek)}</p><figure>${img(a.image,a.alt,'',true)}${credit}</figure></div>
+ <div class="edition-spread"><div class="edition-cover"><h1>${esc(a.title)}</h1><p>${esc(a.dek)}</p><figure>${img(a.image,a.alt,'',true)}</figure></div>
  <div class="edition-leaf"><div class="edition-controls"><label for="leaf-index">Содержание</label><select id="leaf-index">${[...a.sections.map(s=>s.heading),'Источники'].map((t,i)=>`<option value="${i+1}">${esc(t)}</option>`).join('')}</select></div>
  <div class="leaf-body">${a.sections.map(part=>`<section class="print-leaf"><h2 tabindex="-1">${esc(part.heading)}</h2>${part.paragraphs.map(t=>'<p>'+marked(t)+'</p>').join('')}</section>`).join('')}
  <section class="print-leaf"><h2 tabindex="-1">Источники</h2><ol>${a.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('')}</ol>
@@ -365,7 +371,7 @@ function clinicArticlePage(article,next){
  const sources=article.sources.map(source=>`<li><a href="${esc(source.url)}">${esc(source.title)}</a></li>`).join('');
  return `<article class="wrap edition clinic-article">
  <div class="edition-strip">${link('articles','Все материалы')}<span>По материалам ВВЦ</span></div>
- <div class="edition-spread"><div class="edition-cover"><h1>${esc(article.title)}</h1><p>${esc(article.dek)}</p><figure>${img(article.image,article.alt,'',true)}<figcaption>Иллюстрация</figcaption></figure></div>
+ <div class="edition-spread"><div class="edition-cover"><h1>${esc(article.title)}</h1><p>${esc(article.dek)}</p><figure>${img(article.image,article.alt,'',true)}</figure></div>
  <div class="edition-leaf clinic-article__text">${sections}
  <div class="clinic-article__sources"><h2>Источники</h2><ul>${sources}</ul></div>
  <div class="clinic-article__next">${link(next.slug,'Следующий материал: '+next.title)}</div>
