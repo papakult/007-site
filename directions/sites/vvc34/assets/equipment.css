@@ -44,12 +44,7 @@
 .equipment-editorial figure img {
   display: block;
   width: 100%;
-}
-.equipment-editorial figcaption {
-  margin: 7px 0 0;
-  color: #6b584e;
-  font-size: .81rem;
-  line-height: 1.4;
+  height: auto;
 }
 .equipment-editorial .equipment-link {
   display: inline-flex;
@@ -82,23 +77,16 @@
 }
 .equipment-radiology .equipment-radiograph {
   position: relative;
-  display: grid;
-  background: #252a2a;
+  width: 100%;
+  min-height: 340px;
+  aspect-ratio: 3 / 2;
+  background: #e6e1d6;
 }
-.equipment-radiograph img {
-  height: 100%;
-  max-height: 440px;
-  min-height: 320px;
-  object-fit: cover;
-}
-.equipment-radiology figcaption {
+.equipment-editorial .equipment-radiograph img {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  padding: 7px 12px;
-  margin: 0;
-  background: #282724;
-  color: #f7eee5;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
 }
 .equipment-xray-copy {
   display: flex;
@@ -122,7 +110,7 @@
   border-bottom: 1px solid var(--equipment-rule);
 }
 .equipment-scope-photo img {
-  aspect-ratio: 16 / 8.7;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 4px;
 }
@@ -142,7 +130,7 @@
   width: 100%;
 }
 .equipment-ultrasound-photo img {
-  aspect-ratio: 2.35;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 3px;
 }
@@ -164,10 +152,18 @@
   margin-top: 18px;
 }
 .equipment-lab-photo img {
-  aspect-ratio: 2.4;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
   border-radius: 3px;
+}
+@media (max-width: 960px) {
+  .equipment-radiology {
+    grid-template-columns: 1fr;
+  }
+  .equipment-radiology .equipment-radiograph {
+    min-height: 0;
+  }
 }
 @media (max-width: 760px) {
   .equipment-editorial .equipment-intro {
@@ -190,11 +186,6 @@
   .equipment-lower {
     grid-template-columns: 1fr;
     gap: 0;
-  }
-  .equipment-radiograph img {
-    min-height: 0;
-    max-height: none;
-    aspect-ratio: 1.75;
   }
   .equipment-xray-copy {
     padding: 20px 20px 17px;
