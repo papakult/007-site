@@ -90,6 +90,9 @@ function teamPage(){
 }
 const pricesFor=s=>prices.map((p,i)=>({...p,i})).filter(p=>(p.category+' '+p.name).toLowerCase().includes(s.toLowerCase()));
 const priceRangeSeparator=' – ';
+function priceMarkup(formatted){
+ return esc(formatted).replaceAll(priceRangeSeparator,' <span class="price-range-dash">–</span> ');
+}
 function moneyRange(low,high){
  return Number(low).toLocaleString('ru-RU')+priceRangeSeparator+Number(high).toLocaleString('ru-RU')+'\u00a0₽';
 }
@@ -114,7 +117,7 @@ function priceRow(p){
  const url=href(procedurePage(p.i)), variant=priceVariant(p);
  const price=summaryMoney(p);
  const rangeClass=price.includes(priceRangeSeparator)?' class="cost-range"':'';
- return '<a class="cost-entry" href="'+esc(url)+'"><span class="cost-name">'+esc(p.name)+(variant?'<small>'+esc(variant)+'</small>':'')+'</span><strong'+rangeClass+'>'+esc(price)+'</strong><span class="details-button">Подробнее <span aria-hidden="true">→</span></span></a>';
+ return '<a class="cost-entry" href="'+esc(url)+'"><span class="cost-name">'+esc(p.name)+(variant?'<small>'+esc(variant)+'</small>':'')+'</span><strong'+rangeClass+'>'+priceMarkup(price)+'</strong><span class="details-button">Подробнее <span aria-hidden="true">→</span></span></a>';
 }
 function callPanel(){
   const primary='<div class="callbox">'+icon('phone')+'<div><strong class="call-title">Позвонить в клинику</strong><div class="call-numbers">'+phoneLinks()+'</div></div></div>';
@@ -169,15 +172,9 @@ function startCoverFilm(){
 }
 function serviceSpecialist(d,section){
  if(!d)return '';
- const name='<h3>'+link(d.slug,d.name,'textlink')+'</h3>';
- const summary='<p>'+esc(d.summary)+'</p>';
- const heading='<h2>Специалист направления</h2>';
- if(section==='lab'){
-  return '<section class="wrap content lab-specialist">'+heading+'<div class="lab-specialist-info">'+
-   portrait(d)+'<div>'+name+roleBadge(d)+summary+
-   d.details.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></div></section>';
- }
- return '<section class="wrap content article spaced">'+heading+name+summary+'</section>';
+ const description=section==='lab'?d.role:d.summary;
+ return '<section class="wrap content article spaced"><h2>Специалист направления</h2>'+
+  '<h3>'+link(d.slug,d.name,'textlink')+'</h3><p>'+esc(description)+'</p></section>';
 }
 function service(s){
  title(s[1]);
@@ -248,9 +245,9 @@ function tariff(p){
  if(profile)return '<dl class="profile-price"><dt>Стандартный набор</dt><dd>'+money(profile[1])+'</dd><dt>Один показатель</dt><dd>'+money(profile[2])+'</dd></dl><p class="condition">'+esc(p.note)+'</p>';
  if(amounts.length>1&&amounts.length===notes.length){
   return '<table class="tariff"><caption>Стоимость по весовым категориям</caption><thead><tr><th>Вес и условия</th><th>Стоимость</th></tr></thead><tbody>'+
-   amounts.map((v,i)=>'<tr><td>'+esc(notes[i])+'</td><td>'+esc(money(v))+'</td></tr>').join('')+'</tbody></table>';
+   amounts.map((v,i)=>'<tr><td>'+esc(notes[i])+'</td><td>'+priceMarkup(money(v))+'</td></tr>').join('')+'</tbody></table>';
  }
- return '<div class="single-cost"><span>Стоимость по прайсу клиники</span><strong>'+esc(summaryMoney(p))+'</strong></div>'+(p.note?'<p class="condition">'+esc(p.note)+'</p>':'');
+ return '<div class="single-cost"><span>Стоимость по прайсу клиники</span><strong>'+priceMarkup(summaryMoney(p))+'</strong></div>'+(p.note?'<p class="condition">'+esc(p.note)+'</p>':'');
 }
 function procedure(i){
  const p=prices[i],section=svc(direction(p))||['additional','Дополнительные услуги'],category=p.category.split(' · ').pop();

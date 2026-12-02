@@ -143,7 +143,7 @@ textarea{width:100%;min-height:98px}
 .procedure-lower{display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:start;border-top:1px solid var(--line);padding:26px 0}
 .procedure-lower h2{font-size:clamp(1.55rem,2.3vw,2.35rem);margin-bottom:12px}
 .tariff-box{background:#f4e6d9;border:1px solid var(--line);border-radius:7px;padding:clamp(18px,2.5vw,31px)}
-.single-cost span{display:block;color:var(--muted);font-size:.88rem}
+.single-cost>span{display:block;color:var(--muted);font-size:.88rem}
 .single-cost strong{display:block;font:clamp(1.8rem,2.8vw,2.9rem) var(--serif);margin:6px 0 2px}
 .condition{white-space:pre-line;margin-top:13px}.tariff{width:100%;border-collapse:collapse}.tariff th,.tariff td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tariff td:last-child,.tariff th:last-child{white-space:nowrap;text-align:right}
 .tariff caption{text-align:left;margin-bottom:10px}.visit-box>.callbox{margin-top:15px}.related-head{margin-top:12px}.related-head h2{font-size:2rem}
@@ -332,7 +332,7 @@ footer{border:0;padding:0}.wrap:where(footer *){border-top:1px solid var(--line)
 .clinic-interior .service-directory .card:nth-child(-n+2) img{aspect-ratio:2.05}
 .clinic-interior .catalog-callout,.clinic-interior .contactbox,.clinic-interior .tariff-box{background:var(--deep);color:var(--cream);border:0;border-radius:2px}
 .clinic-interior .catalog-callout{padding:clamp(20px,2.7vw,42px);margin-bottom:clamp(26px,4vw,56px)}
-.clinic-interior .catalog-callout p,.clinic-interior .tariff-box .single-cost span,.clinic-interior .contactbox :is(.kicker,dt){color:#efd4c2}
+.clinic-interior .catalog-callout p,.clinic-interior .tariff-box .single-cost>span,.clinic-interior .contactbox :is(.kicker,dt){color:#efd4c2}
 .clinic-interior .catalog-callout .btn,.clinic-interior .contactbox .btn{color:var(--cream);border-color:#d9ad97;background-color:transparent}
 .clinic-interior .team{gap:clamp(24px,4vw,56px) 2.5%}
 .clinic-interior .team .card .caption{padding:13px 0 18px}
@@ -351,6 +351,7 @@ footer{border:0;padding:0}.wrap:where(footer *){border-top:1px solid var(--line)
 .clinic-interior .cost-entry{border:0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;padding:15px 6px;margin:0}
 .clinic-interior .cost-entry:hover{background:#f6ece3}
 .clinic-interior .cost-entry strong{font-variant-numeric:tabular-nums}
+.price-range-dash{margin-inline:.25rem}
 .cost-entry .cost-range{
  justify-self:end;
  white-space:nowrap;
@@ -704,19 +705,4 @@ body header .bar .head-services::after {content:none}
  .clinic-interior header .bar .brand small {display:none}
  .clinic-interior header .bar .menu {grid-area:menu;position:static}
  .clinic-interior header .bar nav {grid-column:1/-1;grid-row:2}
-}
-
-.lab-specialist > h2 { margin-bottom: 1.25rem; }
-
-.lab-specialist-info {
-  display: grid;
-  grid-template-columns: minmax(9rem, 13rem) minmax(0, 38rem);
-  align-items: start;
-  gap: clamp(1rem, 4vw, 3rem);
-}
-.lab-specialist-info h3 { margin: 0 0 .6rem; }
-.lab-specialist-info p { margin: .8rem 0 0; }
-@media (max-width: 600px) {
-  .lab-specialist-info { grid-template-columns: 1fr; }
-  .lab-specialist-info .portrait { width: min(100%, 11rem); }
 }
