@@ -8,8 +8,7 @@
   text-transform: none;
 }
 
-.legal-nav a,
-.legal-intro {
+.legal-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -19,7 +18,6 @@
 }
 
 .legal-nav a:focus-visible,
-.legal-intro:focus-visible,
 .legal-page a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
@@ -31,10 +29,8 @@
   letter-spacing: 0.015em;
 }
 
-.legal-nav--site a,
-.legal-intro { text-decoration: none; }
-.legal-nav--site a:is(:hover, :focus-visible),
-.legal-intro:is(:hover, :focus-visible) { text-decoration: underline; }
+.legal-nav--site a { text-decoration: none; }
+.legal-nav--site a:is(:hover, :focus-visible) { text-decoration: underline; }
 
 footer:has(.legal-nav--site) {
   flex-wrap: wrap;
@@ -50,26 +46,8 @@ footer:has(.legal-nav--site) {
   color: #c5c6c8;
 }
 
-.legal-intro {
-  display: none;
-  position: fixed;
-  top: max(10px, env(safe-area-inset-top));
-  left: max(16px, env(safe-area-inset-left));
-  z-index: 10001;
-  color: #b6b9bd;
-  font: 400 0.75rem/1.45 system-ui, sans-serif;
-  letter-spacing: 0.025em;
-  cursor: pointer;
-}
-
-#gate:not(.closing) + .legal-intro { display: inline-flex; }
-
 @media (max-width: 768px) {
   #final .legal-nav--site { bottom: calc(7.5vh + 38px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #gate:not(.closing) + .legal-intro { display: none; }
 }
 
 .legal-page {
