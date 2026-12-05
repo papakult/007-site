@@ -1,0 +1,115 @@
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  font: 400 0.875rem/1.45 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.legal-nav a,
+.legal-intro {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.legal-nav a:focus-visible,
+.legal-intro:focus-visible,
+.legal-page a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+footer:has(.legal-nav) {
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+
+#final .legal-nav {
+  justify-content: center;
+  margin-top: 1.5rem;
+  color: #eee;
+}
+
+.legal-intro {
+  display: none;
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 10001;
+  color: #d7dce0;
+  font: 400 0.875rem/1.45 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#gate:not(.closing) + .legal-intro {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gate:not(.closing) + .legal-intro { display: none; }
+}
+
+@media (max-height: 520px) {
+  #final .legal-nav { margin-top: 0.5rem; }
+}
+
+.legal-page {
+  color-scheme: dark;
+  margin: 0;
+  color: #eceff1;
+  background: #101113;
+  font: 400 1rem/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.legal-page .legal-wrap {
+  box-sizing: border-box;
+  width: min(100%, 50rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+.legal-page .legal-header,
+.legal-page .legal-footer {
+  padding-block: 1rem;
+  color: #c1c6cb;
+  background: #161719;
+}
+
+.legal-page .legal-header { border-bottom: 1px solid #35383c; }
+.legal-page .legal-footer { border-top: 1px solid #35383c; }
+.legal-page .legal-content { padding-block: clamp(2.5rem, 8vw, 5rem); }
+.legal-page a { color: #deeaf5; text-underline-offset: 0.2em; }
+.legal-page a[aria-current="page"] { font-weight: 650; }
+.legal-page a:hover { color: #fff; }
+
+.legal-page h1 {
+  font-size: clamp(1.9rem, 5.2vw, 3rem);
+  line-height: 1.12;
+  margin: 0 0 1rem;
+}
+
+.legal-page h2 {
+  margin: 2.25rem 0 0.7rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.legal-page p,
+.legal-page ul { margin: 0 0 0.9rem; }
+.legal-page li + li { margin-top: 0.7rem; }
+.legal-page ul { padding-inline-start: 1.4rem; }
+.legal-page .legal-revision { color: #b7bec4; }
+
+.legal-page blockquote {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid #aebac5;
+  background: #1c1e21;
+}
