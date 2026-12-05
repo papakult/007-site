@@ -161,3 +161,38 @@ footer:has(.legal-nav--site) {
   border-inline-start: 2px solid #c1ae92;
   background: #1c1e21;
 }
+
+.legal-page .legal-contents {
+  margin-block: 0 2.4rem;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid #383a3f;
+  background: #161719;
+}
+
+.legal-page .legal-contents p {
+  color: #b7bec4;
+  font-size: 0.875rem;
+  margin-bottom: 0.65rem;
+}
+
+.legal-page .legal-contents ol {
+  margin: 0;
+  padding-inline-start: 1.35rem;
+  columns: 2 15rem;
+  column-gap: 2rem;
+  font-size: 0.875rem;
+}
+
+.legal-page .legal-contents li {
+  break-inside: avoid;
+  margin: 0;
+  padding-block: 0.13rem;
+}
+
+.legal-page h2[id] { scroll-margin-block-start: 1rem; }
+
+.legal-page h3 {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
