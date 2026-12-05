@@ -12,6 +12,7 @@
   let failed = false;
   const entered = () => !gate || getComputedStyle(gate).display === 'none';
   function label() {
+    if (!toggle) return;
     toggle.hidden = reduce.matches || failed;
     toggle.textContent = wanted ? 'Остановить знак' : 'Оживить знак';
     toggle.setAttribute('aria-label', wanted ? 'Остановить анимацию логотипа' : 'Включить анимацию логотипа');
@@ -31,7 +32,7 @@
   }
   video.addEventListener('playing', () => { frame.dataset.playing = 'true'; });
   video.addEventListener('error', () => { failed = true; frame.dataset.playing = 'false'; sync(); });
-  toggle.addEventListener('click', () => { wanted = !wanted; sync(); });
+  toggle?.addEventListener('click', () => { wanted = !wanted; sync(); });
   reduce.addEventListener('change', () => { wanted = !reduce.matches && !saveData; if (reduce.matches) frame.dataset.playing = 'false'; sync(); });
   document.addEventListener('visibilitychange', sync);
   new IntersectionObserver(entries => { onScreen = entries[0].isIntersecting; sync(); }, { threshold: .05 }).observe(hero);
