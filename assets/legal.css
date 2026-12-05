@@ -15,25 +15,39 @@
   min-height: 36px;
   color: inherit;
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.23em;
 }
 
 .legal-nav a:focus-visible,
 .legal-intro:focus-visible,
 .legal-page a:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
-footer:has(.legal-nav) {
+.legal-nav--site {
+  gap: 0.15rem 0.85rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.015em;
+}
+
+.legal-nav--site a,
+.legal-intro { text-decoration: none; }
+.legal-nav--site a:is(:hover, :focus-visible),
+.legal-intro:is(:hover, :focus-visible) { text-decoration: underline; }
+
+footer:has(.legal-nav--site) {
   flex-wrap: wrap;
-  row-gap: 0.5rem;
+  row-gap: 0.35rem;
 }
 
-#final .legal-nav {
+#final .legal-nav--site {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: calc(3.2vh + 38px);
+  z-index: 4;
   justify-content: center;
-  margin-top: 1.5rem;
-  color: #eee;
+  color: #c5c6c8;
 }
 
 .legal-intro {
@@ -42,29 +56,28 @@ footer:has(.legal-nav) {
   top: max(10px, env(safe-area-inset-top));
   left: max(16px, env(safe-area-inset-left));
   z-index: 10001;
-  color: #d7dce0;
-  font: 400 0.875rem/1.45 system-ui, sans-serif;
+  color: #b6b9bd;
+  font: 400 0.75rem/1.45 system-ui, sans-serif;
+  letter-spacing: 0.025em;
   cursor: pointer;
 }
 
-#gate:not(.closing) + .legal-intro {
-  display: inline-flex;
+#gate:not(.closing) + .legal-intro { display: inline-flex; }
+
+@media (max-width: 768px) {
+  #final .legal-nav--site { bottom: calc(7.5vh + 38px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #gate:not(.closing) + .legal-intro { display: none; }
 }
 
-@media (max-height: 520px) {
-  #final .legal-nav { margin-top: 0.5rem; }
-}
-
 .legal-page {
   color-scheme: dark;
   margin: 0;
-  color: #eceff1;
+  color: #e0e3e5;
   background: #101113;
-  font: 400 1rem/1.65 system-ui, sans-serif;
+  font: 400 1rem/1.7 system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -77,39 +90,74 @@ footer:has(.legal-nav) {
 
 .legal-page .legal-header,
 .legal-page .legal-footer {
-  padding-block: 1rem;
+  padding-block: 0.9rem;
   color: #c1c6cb;
   background: #161719;
 }
 
-.legal-page .legal-header { border-bottom: 1px solid #35383c; }
-.legal-page .legal-footer { border-top: 1px solid #35383c; }
-.legal-page .legal-content { padding-block: clamp(2.5rem, 8vw, 5rem); }
-.legal-page a { color: #deeaf5; text-underline-offset: 0.2em; }
+.legal-page .legal-header { border-bottom: 1px solid #383a3f; }
+.legal-page .legal-footer { border-top: 1px solid #383a3f; }
+.legal-page .legal-content { padding-block: clamp(2.5rem, 7vw, 5.5rem); }
+.legal-page a { color: #eee4d4; text-underline-offset: 0.22em; }
 .legal-page a[aria-current="page"] { font-weight: 650; }
 .legal-page a:hover { color: #fff; }
 
+.legal-page .legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 36px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.legal-page .legal-brand img {
+  display: block;
+  width: 84px;
+  height: auto;
+}
+
+.legal-page .legal-heading {
+  padding-bottom: 1.55rem;
+  border-bottom: 1px solid #383a3f;
+  margin-bottom: 2rem;
+}
+
+.legal-page h1,
+.legal-page h2 {
+  color: #f5f0e7;
+  font-family: Forum, Georgia, serif;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
 .legal-page h1 {
-  font-size: clamp(1.9rem, 5.2vw, 3rem);
-  line-height: 1.12;
-  margin: 0 0 1rem;
+  font-size: clamp(2.1rem, 6.6vw, 4rem);
+  line-height: 1.02;
+  margin: 0 0 1.1rem;
 }
 
 .legal-page h2 {
-  margin: 2.25rem 0 0.7rem;
-  font-size: 1.25rem;
-  line-height: 1.35;
+  margin: 2.2rem 0 0.6rem;
+  font-size: clamp(1.65rem, 4.1vw, 2rem);
+  line-height: 1.15;
 }
 
 .legal-page p,
-.legal-page ul { margin: 0 0 0.9rem; }
+.legal-page ul { margin: 0 0 0.95rem; }
 .legal-page li + li { margin-top: 0.7rem; }
 .legal-page ul { padding-inline-start: 1.4rem; }
-.legal-page .legal-revision { color: #b7bec4; }
+
+.legal-page .legal-revision {
+  margin: 0;
+  color: #b7bec4;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
 
 .legal-page blockquote {
   margin: 1rem 0;
   padding: 1rem 1.25rem;
-  border-inline-start: 3px solid #aebac5;
+  border-inline-start: 2px solid #c1ae92;
   background: #1c1e21;
 }
