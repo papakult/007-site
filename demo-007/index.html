@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://studio007-articles.trenershelest.workers.dev;">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Создать статью | Студия 007-А</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><img src="logo.webp" width="104" alt="007-A"><span>Модуль статей</span></div></header>
+<main class="wrap">
+<section>
+<h1>Создайте статью<br>для своего сайта</h1>
+<form id="form" data-api="https://studio007-articles.trenershelest.workers.dev/create" autocomplete="off" method="post">
+<label for="topic">Тема статьи</label>
+<textarea rows="3" id="topic" maxlength="160" required></textarea>
+<label for="url">Ссылка на товар или услугу</label>
+<input type="url" inputmode="url" id="url" maxlength="1024" required>
+<button id="create" disabled>Создать статью</button>
+<noscript>Включите JavaScript.</noscript>
+<p id="warning" role="alert"></p>
+</form>
+</section>
+<article id="reader" tabindex="-1" aria-label="Текст статьи" aria-live="polite"><p class="empty">Здесь появится ваша статья</p></article>
+</main>
+</body></html>
